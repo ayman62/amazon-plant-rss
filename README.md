@@ -1,2 +1,7 @@
-# amazon-plant-rss
-Amazon indoor plant stand RSS feed for Pinterest automation
+# Amazon RSS generator
+Python 3, no dependencies. Run `python3 generate.py`. Output: public/feed.xml.
+Edit products.json with up to 10 verified products (or more; first 10 unique ASINs are used). Each object has asin, title, description, image_url. Use your own descriptions and images you have permission to publish. Do not copy Amazon images or product content without applicable permission. No prices are included. Example schema (replace all placeholders):
+`[{"asin":"YOUR_ASIN_HERE","title":"Your product title","description":"Your original description","image_url":"https://your-site.example/your-image.jpg"}]`
+The initial feed is empty intentionally. No live product discovery is included: supply a permitted product source or curate manually. A daily rebuild does not fetch new Amazon listings.
+Linux cron: `0 9 * * * /usr/bin/python3 /absolute/path/amazon_rss/generate.py` (replace path). Host the public folder on an HTTPS static host or web server; ensure the updated file is published daily. Local test: `python3 -m http.server 8000 --directory public` then open http://localhost:8000/feed.xml. This local URL is not accessible to cloud automation.
+In Make.com use RSS Watch RSS feed items with your public feed URL, then map title, description, link and licensed media URL to a Pinterest Create a Pin action if available for your account. Test one pin, disclose affiliate relationship clearly, check Amazon and Pinterest terms and register your Pinterest profile with Associates where required. Stable GUIDs prevent repeated pins in readers that deduplicate. Do not republish the same product daily.
