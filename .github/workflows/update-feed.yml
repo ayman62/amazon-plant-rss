@@ -23,9 +23,9 @@ jobs:
           python-version: '3.12'
       - name: Fetch products and generate RSS
         env:
-          AMAZON_CREDENTIAL_ID: ${{ secrets.AMAZON_CREDENTIAL_ID }}
-          AMAZON_CREDENTIAL_SECRET: ${{ secrets.AMAZON_CREDENTIAL_SECRET }}
-          AMAZON_CREDENTIAL_VERSION: ${{ secrets.AMAZON_CREDENTIAL_VERSION }}
+          AMAZON_CREDENTIAL_ID: ${{ secrets.CREDENTIAL_ID }}
+          AMAZON_CREDENTIAL_SECRET: ${{ secrets.SECRET }}
+          AMAZON_CREDENTIAL_VERSION: ${{ secrets.VERSION }}
         run: python update_amazon.py
       - name: Prepare site
         run: |
